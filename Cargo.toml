@@ -1,0 +1,16 @@
+[package]
+name = "TerminalMarkdown"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+color-eyre = "0.6.5"
+crossterm = "0.29.0"
+pulldown-cmark = { version = "0.13.6", default-features = false }
+ratatui = { version = "0.30.2", features = ["unstable-rendered-line-info"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
